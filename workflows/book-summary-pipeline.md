@@ -2,7 +2,7 @@
 type: workflow
 id: book-summary-pipeline
 title: Book Summary Pipeline
-description: "Turn any book or PDF into a structured summary with key ideas, chapter breakdowns, and critical analysis"
+description: "Turn any book or PDF into a structured summary with key ideas, thematic analysis, and critical evaluation"
 tags: [Production, Academic, Learning, Reading]
 connections:
   - target: content-extraction
@@ -38,6 +38,10 @@ execution:
     prompt: "compile-summary"
     step_type: "synthesis"
     output: { name: "summary", type: "text" }
+    bindings:
+      key_ideas:
+        from_step: "Content Extraction"
+        field: output
   - skill: "citation-extraction"
     prompt: "extract-citations"
     step_type: "synthesis"
@@ -55,7 +59,7 @@ execution:
 
 ## Overview
 
-A three-stage pipeline that transforms a book, PDF, or ebook into a structured, revision-ready summary. Designed for students who need to extract and retain the core ideas from assigned readings without losing critical nuance.
+A two-stage pipeline that transforms a book, PDF, or ebook into a structured, revision-ready summary. Designed for students who need to extract and retain the core ideas from assigned readings without losing critical nuance.
 
 The pipeline works with any text-based book format — paste the full text, upload a PDF, or feed in chapters individually.
 
@@ -63,28 +67,17 @@ The pipeline works with any text-based book format — paste the full text, uplo
 
 ### Stage 1: Content Extraction
 
-The **content-extraction** skill processes the raw input and identifies the book's structure: chapters, sections, headings, and any front/back matter. It produces a structured outline that the later stages use as scaffolding.
+The **content-extraction** skill reads the text supplied for this run — the whole book, or one section labelled by `input.section_label` — and extracts its building blocks using the **extract-key-ideas** prompt: the central arguments, the evidence offered for them, and the specialist terms the author introduces.
 
-For longer books, this stage chunks the content into manageable sections while preserving chapter boundaries.
+This stage does not split a book into chapters. For a long book, supply one section per run and label it; the pipeline processes the text it is given.
 
-### Stage 2: Chapter-Level Summarization
+### Stage 2: Full Summary Synthesis
 
-Each chapter or major section is processed individually using the **summarise-chapter** prompt. This produces:
-
-- A one-paragraph chapter summary
-- Key arguments or ideas (3–5 per chapter)
-- Important terms and definitions
-- Notable quotes with page/section references
-- How the chapter connects to the book's central thesis
-
-### Stage 3: Full Summary Synthesis
-
-The **synthesise-book-summary** skill takes all chapter summaries and compiles them into a cohesive document using the **compile-summary** prompt. The final output includes:
+The **synthesise-book-summary** skill takes the key ideas extracted in Stage 1 and compiles them into a cohesive document using the **compile-summary** prompt. The final output includes:
 
 - Book metadata (title, author, genre, publication year)
 - A one-page executive summary
-- Chapter-by-chapter breakdown
-- Thematic analysis across the whole book
+- Thematic analysis of the material supplied
 - Critical evaluation (strengths, weaknesses, gaps)
 - Key takeaways for revision
 
@@ -104,8 +97,7 @@ The **synthesise-book-summary** skill takes all chapter summaries and compiles t
 | Output | Description |
 |--------|-------------|
 | Executive summary | One-page overview of the book's core argument and contribution |
-| Chapter summaries | Per-chapter breakdown with key ideas, terms, and quotes |
-| Thematic analysis | Cross-chapter themes and how they develop through the book |
+| Thematic analysis | Themes identified across the material supplied, and how they develop |
 | Critical evaluation | Strengths, limitations, and gaps in the author's argument |
 | Revision notes | Condensed key takeaways formatted for quick review |
 

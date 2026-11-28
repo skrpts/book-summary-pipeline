@@ -27,22 +27,10 @@ connections:
 
 ---
 
-## Chapter Breakdown
-
-### Chapter 1: [Title]
-[2–3 sentence summary]
-**Key ideas:** [bullet points]
-**Connection:** [how it links to the next chapter]
-
-### Chapter 2: [Title]
-[...]
-
----
-
 ## Thematic Analysis
 
 ### Theme 1: [Name]
-[Description, which chapters address it, how it develops]
+[Description, the arguments and evidence that establish it, how it develops across the material]
 
 ### Theme 2: [Name]
 [...]

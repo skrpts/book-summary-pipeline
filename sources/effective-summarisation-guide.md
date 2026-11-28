@@ -17,10 +17,10 @@ Provides grounding for the pipeline's summarization approach. The techniques bel
 
 A structured reading approach that maps well to AI-assisted summarization:
 
-1. **Survey** — Skim headings, subheadings, and structure before reading in depth. The content-extraction skill mirrors this step.
+1. **Survey** — Skim headings, subheadings, and structure before reading in depth. The content-extraction skill works on whichever text you supply, so survey the book yourself and feed sections in deliberately.
 2. **Question** — Formulate questions that each section should answer. The extract-key-ideas prompt uses this framing.
 3. **Read** — Process the text with those questions in mind.
-4. **Recite** — Summarize each section in your own words. The chapter summarization stage does this.
+4. **Recite** — Summarize each section in your own words. Run the pipeline once per section to do this; it does not split the book for you.
 5. **Review** — Synthesize across sections and check understanding. The final synthesis stage handles this.
 
 ### Bloom's Taxonomy and Summary Depth
@@ -34,9 +34,9 @@ Different summary depths map to different cognitive levels:
 ### Common Summarization Pitfalls
 
 - **Over-generalisation:** Stating "the author discusses X" without capturing what they actually say about it. The prompts explicitly ask for argument content, not just topic labels.
-- **Missing the thesis:** Summarizing each chapter independently without tracking the book's overarching argument. The synthesis skill addresses this with cross-chapter analysis.
+- **Missing the thesis:** Summarizing each chapter independently without tracking the book's overarching argument. The synthesis skill addresses this with thematic analysis across whatever material you supply.
 - **Uncritical acceptance:** Summarizing what the author claims without noting weak evidence or unstated assumptions. The critical evaluation section counters this.
-- **Quote overload:** Substituting direct quotes for genuine understanding. The prompts limit quotes to 2–3 per chapter and require context.
+- **Quote overload:** Substituting direct quotes for genuine understanding. The prompts require context around any quote rather than quotes alone.
 
 ## Academic Referencing
 

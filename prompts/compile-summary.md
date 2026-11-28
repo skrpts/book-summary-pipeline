@@ -2,7 +2,7 @@
 type: prompt
 id: compile-summary
 title: Compile Summary
-description: "Assembles chapter summaries into a complete book summary with thematic analysis and critical evaluation"
+description: "Assembles the extracted key ideas into a complete book summary with thematic analysis and critical evaluation"
 tags: [Production, Academic, Writing]
 inputs:
   book_title:
@@ -26,7 +26,7 @@ inputs:
   summary_depth:
     label: "Summary Depth"
     description: "How detailed the summary should be"
-    example: "Chapter-by-chapter with key arguments and evidence"
+    example: "Standard — all sections, concise treatment"
     required: true
     type: text
   focus_areas:
@@ -35,6 +35,11 @@ inputs:
     example: "Performance optimization, user onboarding, API stability"
     required: true
     type: text
+context_params:
+  key_ideas:
+    label: "Extracted Key Ideas"
+    description: "The central arguments, supporting evidence and specialist terms extracted in Stage 1 from the text supplied. This is not a set of chapter summaries — the pipeline does not produce those."
+    required: true
 connections:
   - target: synthesise-book-summary
     type: derived_from
@@ -42,22 +47,22 @@ connections:
 
 ## Purpose
 
-The final prompt in the pipeline. Takes all chapter summaries and the extracted key ideas, then produces the finished book summary document. The depth of output is controlled by the `summary_depth` parameter.
+The final prompt in the pipeline. Takes the key ideas extracted in Stage 1 — arguments, evidence and terminology — and produces the finished book summary document. The depth of output is controlled by the `summary_depth` parameter.
 
 ## Prompt
 
-You are an academic reading assistant. Compile the following chapter summaries into a complete, structured book summary.
+You are an academic reading assistant. Compile the extracted key ideas below into a complete, structured book summary.
 
 **Book:** {{input.book_title}} by {{input.book_author}}
 **Subject area:** {{input.subject_area}}
 **Summary depth:** {{input.summary_depth}}
 **Focus areas:** {{input.focus_areas}}
 
-### Chapter Summaries
+### Extracted Key Ideas
 
-{{steps.previous.output}}
+{{step.context.key_ideas}}
 
-Using the chapter summaries provided above, produce a book summary with these sections:
+Using the key ideas provided above, produce a book summary with these sections:
 
 ### Book Overview
 - Title, author, publication year (if known), genre/field
@@ -66,16 +71,11 @@ Using the chapter summaries provided above, produce a book summary with these se
 ### Executive Summary
 A single paragraph (150–200 words) capturing the book's central thesis, method, key findings, and significance. This should be self-contained — a reader should understand the book's contribution from this alone.
 
-### Chapter-by-Chapter Breakdown
-For each chapter, provide:
-- A concise summary (2–3 sentences)
-- How it connects to the chapters before and after it
-
 ### Thematic Analysis
-Identify 3–5 themes that run across multiple chapters. For each theme:
+Identify 3–5 themes running through the material supplied. For each theme:
 - Name and define it
-- Cite which chapters address it and how
-- Note how the author's treatment of this theme evolves through the book
+- Cite the arguments and evidence that establish it
+- Note how the author's treatment of it develops across the material you were given
 
 ### Critical Evaluation
 - **Strengths:** What does the book do well? Where is the evidence strongest?

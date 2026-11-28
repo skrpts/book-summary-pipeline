@@ -36,7 +36,7 @@ Set `focus_areas` to steer the summary towards specific themes relevant to your 
 - For a psychology essay on cognitive biases: `"cognitive biases, heuristics, decision-making errors"`
 - For a history module on economic causes: `"economic factors, trade policy, class structure"`
 
-The pipeline will give proportionally more attention to chapters and sections that address your focus areas.
+The pipeline will give proportionally more attention to the parts of the text you supply that address your focus areas.
 
 ## Tips for Better Results
 
